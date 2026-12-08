@@ -96,8 +96,9 @@ namespace PMS
 
     internal static class ModernTheme
     {
-        public static readonly Color Canvas = Color.FromArgb(241, 243, 245);
-        public static readonly Color Surface = Color.White;
+        public static readonly Color Canvas = Color.FromArgb(226, 230, 234);
+        public static readonly Color Surface = Color.FromArgb(237, 240, 243);
+        public static readonly Color Input = Color.White;
         public static readonly Color Ink = Color.FromArgb(25, 42, 62);
         public static readonly Color Muted = Color.FromArgb(97, 115, 134);
         public static readonly Color Primary = Color.FromArgb(8, 117, 168);
@@ -185,13 +186,13 @@ namespace PMS
             else if (control is TextBoxBase)
             {
                 control.Font = new Font(fontFamily, Math.Max(9f, Math.Min(fontSize, 14f)), FontStyle.Regular, GraphicsUnit.Point);
-                control.BackColor = Surface;
+                control.BackColor = Input;
                 control.ForeColor = Ink;
             }
             else if (control is ComboBox)
             {
                 control.Font = new Font(fontFamily, Math.Max(9f, Math.Min(fontSize, 14f)), FontStyle.Regular, GraphicsUnit.Point);
-                control.BackColor = Surface;
+                control.BackColor = Input;
                 control.ForeColor = Ink;
                 ((ComboBox)control).FlatStyle = FlatStyle.Flat;
             }
@@ -217,7 +218,7 @@ namespace PMS
                 control.Font = new Font(fontFamily, Math.Max(9f, Math.Min(fontSize, 14f)), FontStyle.Regular, GraphicsUnit.Point);
                 control.ForeColor = darkSurface ? HeaderText : Ink;
                 if (control is DateTimePicker)
-                    control.BackColor = Surface;
+                    control.BackColor = Input;
             }
             else if (control is Panel || control is GroupBox || control is TabPage)
             {
