@@ -206,12 +206,7 @@ namespace PMS
 
         private void label26_Click(object sender, EventArgs e)
         {
-            if (Home.stack.Count > 0)
-            {
-                Form previousForm = Home.stack.Pop();
-                this.Hide();
-                previousForm.Show();
-            }
+            Home.ReturnToPrevious(this);
         }
 
         private void label18_Click(object sender, EventArgs e)

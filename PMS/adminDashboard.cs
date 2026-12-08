@@ -83,12 +83,7 @@ namespace PMS
 
         private void label26_Click(object sender, EventArgs e)
         {
-            if (Home.stack.Count > 0)
-            {
-                Form previousForm = Home.stack.Pop();
-                this.Hide();
-                previousForm.Show();
-            }
+            Home.ReturnToPrevious(this);
         }
 
         private void button8_Click(object sender, EventArgs e)
@@ -138,6 +133,7 @@ namespace PMS
         private void label17_Click(object sender, EventArgs e)
         {
             requestOrder ro = new requestOrder();
+            Home.stack.Push(this);
             this.Hide();
             ro.ShowDialog();
         }
@@ -145,6 +141,7 @@ namespace PMS
         private void label16_Click(object sender, EventArgs e)
         {
             offer of = new offer();
+            Home.stack.Push(this);
             this.Hide();
             of.ShowDialog();
         }

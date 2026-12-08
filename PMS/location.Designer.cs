@@ -195,6 +195,7 @@ namespace PMS
             // pictureBox5
             // 
             this.pictureBox5.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox5.Image")));
+            this.pictureBox5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox5.Location = new System.Drawing.Point(22, 2);
             this.pictureBox5.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             this.pictureBox5.Name = "pictureBox5";
@@ -283,7 +284,8 @@ namespace PMS
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(477, 77);
             this.label8.TabIndex = 21;
-            this.label8.Text = "MEDICAL HALL";
+            this.label8.Text = "";
+            this.label8.Visible = false;
             // 
             // label7
             // 
@@ -294,7 +296,7 @@ namespace PMS
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(423, 146);
             this.label7.TabIndex = 21;
-            this.label7.Text = "SURGEON";
+            this.label7.Text = "SINDROM";
             // 
             // pictureBox2
             // 

@@ -20,16 +20,26 @@ namespace PMS
             if (!AccessControl.GuardAdminForm(this)) return;
             ConfigureDataGridView();
             showProducts();
+            Button printCatalogButton = new Button
+            {
+                Text = "Print product catalog",
+                Size = new Size(190, 42),
+                Location = new Point(ClientSize.Width - 220, 104),
+                Anchor = AnchorStyles.Top | AnchorStyles.Right,
+                Font = new Font("Segoe UI", 10F, FontStyle.Bold)
+            };
+            printCatalogButton.Click += delegate
+            {
+                DataTable table = productList.DataSource as DataTable;
+                ReportPrinter.PreviewTable(this, "Product catalog", "Administrator inventory list", table);
+            };
+            Controls.Add(printCatalogButton);
+            printCatalogButton.BringToFront();
         }
 
         private void label26_Click(object sender, EventArgs e)
         {
-            if (Home.stack.Count > 0)
-            {
-                Form previousForm = Home.stack.Pop();
-                this.Hide();
-                previousForm.Show();
-            }
+            Home.ReturnToPrevious(this);
         }
 
         private void homeBtn_Click(object sender, EventArgs e)

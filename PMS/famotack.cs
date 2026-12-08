@@ -21,12 +21,7 @@ namespace PMS
 
         private void backBtn_Click(object sender, EventArgs e)
         {
-            if (Home.stack.Count > 0)
-            {
-                Form previousForm = Home.stack.Pop();
-                this.Hide();
-                previousForm.Show();
-            }
+            Home.ReturnToPrevious(this);
         }
 
         private void homeBtn_Click(object sender, EventArgs e)

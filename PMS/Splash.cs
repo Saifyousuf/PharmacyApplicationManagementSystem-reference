@@ -17,6 +17,16 @@ namespace PMS
             InitializeComponent();
         }
 
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            Color brandBackground = Color.FromArgb(39, 49, 61);
+            BackColor = brandBackground;
+            pictureBox1.BackColor = brandBackground;
+            panel1.BackColor = ModernTheme.Primary;
+            progressBar1.ForeColor = ModernTheme.Primary;
+        }
+
         private void Splash_Load(object sender, EventArgs e)
         {
             timer1.Interval = 10;//ms

@@ -146,12 +146,7 @@ namespace PMS
         {
             if (keyData == Keys.Escape)
             {
-                if (Home.stack.Count > 0)
-                {
-                    Form previousForm = Home.stack.Pop();
-                    this.Hide();
-                    previousForm.Show();
-                }
+                Home.ReturnToPrevious(this);
                 return true;
             }
             return base.ProcessCmdKey(ref msg, keyData);
@@ -228,12 +223,7 @@ namespace PMS
 
         private void pictureBox2_Click_1(object sender, EventArgs e)
         {
-            if (Home.stack.Count > 0)
-            {
-                Form previousForm = Home.stack.Pop();
-                this.Hide();
-                previousForm.Show();
-            }
+            Home.ReturnToPrevious(this);
         }
 
 
@@ -319,12 +309,7 @@ namespace PMS
 
         private void label26_Click_1(object sender, EventArgs e)
         {
-            if (Home.stack.Count > 0)
-            {
-                Form previousForm = Home.stack.Pop();
-                this.Hide();
-                previousForm.Show();
-            }
+            Home.ReturnToPrevious(this);
         }
 
         private void panel6_Paint(object sender, PaintEventArgs e)

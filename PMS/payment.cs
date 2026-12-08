@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using System.Xml.Linq;
 
 namespace PMS
@@ -15,6 +15,9 @@ namespace PMS
     public partial class payment : ModernForm
     {
         Functions con;
+        private Button printReceiptButton;
+        private DataTable lastOrderItems;
+        private string lastOrderReference;
         public payment()
         {
             InitializeComponent();
@@ -41,6 +44,22 @@ namespace PMS
             demoOrderButton.Click += (sender, args) => PlaceOrder();
             Controls.Add(demoOrderButton);
             demoOrderButton.BringToFront();
+
+            printReceiptButton = new System.Windows.Forms.Button
+            {
+                Text = "Print demo receipt",
+                Font = new Font("Segoe UI", 11F, FontStyle.Bold),
+                Size = new Size(230, 48),
+                Location = new Point(845, 530),
+                Visible = false
+            };
+            printReceiptButton.Click += delegate
+            {
+                if (lastOrderItems != null)
+                    ReportPrinter.PreviewTable(this, "Purchase receipt", "" + lastOrderReference + "  |  DEMO ORDER — PAYMENT NOT PROCESSED", lastOrderItems, "Unit price (BDT)");
+            };
+            Controls.Add(printReceiptButton);
+            printReceiptButton.BringToFront();
         }
 
         private void cartBtn_Click(object sender, EventArgs e)
@@ -85,12 +104,7 @@ namespace PMS
 
         private void backBtn_Click(object sender, EventArgs e)
         {
-            if (Home.stack.Count > 0)
-            {
-                Form previousForm = Home.stack.Pop();
-                this.Hide();
-                previousForm.Show();
-            }
+            Home.ReturnToPrevious(this);
         }
         string status = "Order placed";
         private void cardMakePaymentbtn_Click(object sender, EventArgs e)
@@ -125,19 +139,43 @@ namespace PMS
                 return;
             }
 
-            string query = "UPDATE ProductTable SET pStatus = @pstatus WHERE username = @username AND pStatus = 'Cart'";
-            var parameters = new Dictionary<string, object>
+            DataTable items = new DataTable();
+            using (SqlConnection connection = new SqlConnection(Database.ConnectionString))
             {
-                { "@pstatus", status },
-                { "@username", sessionManager.Username }
-            };
-            int updatedRows = con.setData(query, parameters);
-            if (updatedRows < 1)
-            {
-                MessageBox.Show("Your cart is empty or the order could not be saved.", "Order not placed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                connection.Open();
+                using (SqlTransaction transaction = connection.BeginTransaction())
+                {
+                    using (SqlCommand select = new SqlCommand("SELECT pName AS [Product], CAST(price AS decimal(12,2)) AS [Unit price (BDT)] FROM dbo.ProductTable WHERE username=@username AND pStatus=N'Cart' ORDER BY pName", connection, transaction))
+                    {
+                        select.Parameters.Add("@username", SqlDbType.VarChar, 50).Value = sessionManager.Username;
+                        using (SqlDataReader reader = select.ExecuteReader())
+                            items.Load(reader);
+                    }
+                    if (items.Rows.Count == 0)
+                    {
+                        transaction.Rollback();
+                        MessageBox.Show("Your cart is empty or the order could not be saved.", "Order not placed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    using (SqlCommand update = new SqlCommand("UPDATE dbo.ProductTable SET pStatus=@status WHERE username=@username AND pStatus=N'Cart'", connection, transaction))
+                    {
+                        update.Parameters.Add("@status", SqlDbType.VarChar, 50).Value = status;
+                        update.Parameters.Add("@username", SqlDbType.VarChar, 50).Value = sessionManager.Username;
+                        if (update.ExecuteNonQuery() < 1)
+                        {
+                            transaction.Rollback();
+                            MessageBox.Show("Your cart is empty or the order could not be saved.", "Order not placed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            return;
+                        }
+                    }
+                    transaction.Commit();
+                }
             }
 
+            lastOrderItems = items;
+            lastOrderReference = "SINDROM-" + DateTime.Now.ToString("yyyyMMdd-HHmmss");
+            printReceiptButton.Visible = true;
             MessageBox.Show("Order placed. This demo does not process real payments.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 

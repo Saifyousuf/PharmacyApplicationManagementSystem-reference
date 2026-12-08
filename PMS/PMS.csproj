@@ -257,6 +257,10 @@
       <DependentUpon>prescriptionMedicine2.cs</DependentUpon>
     </Compile>
     <Compile Include="Program.cs" />
+    <Compile Include="ProductSearch.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ReportPrinter.cs" />
     <Compile Include="ModernForm.cs">
       <SubType>Form</SubType>
     </Compile>

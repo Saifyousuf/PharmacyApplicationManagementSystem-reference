@@ -11,6 +11,8 @@ namespace PMS
         private readonly Label profile = new Label();
         private readonly Label department = new Label();
         private readonly Label joined = new Label();
+        private readonly Label productCount = new Label();
+        private readonly Label orderRequestCount = new Label();
         private readonly TextBox currentPassword = new TextBox();
         private readonly TextBox newPassword = new TextBox();
         private readonly TextBox confirmPassword = new TextBox();
@@ -28,11 +30,12 @@ namespace PMS
             profile.Location = new Point(44, 116); profile.Size = new Size(1040, 30); profile.Font = new Font("Segoe UI", 12f, FontStyle.Bold);
             department.Location = new Point(44, 151); department.Size = new Size(500, 26);
             joined.Location = new Point(44, 180); joined.Size = new Size(500, 26);
+            productCount.Location = new Point(610, 125); productCount.Size = new Size(210, 54); productCount.Font = new Font("Segoe UI", 13f, FontStyle.Bold);
+            orderRequestCount.Location = new Point(840, 125); orderRequestCount.Size = new Size(250, 54); orderRequestCount.Font = new Font("Segoe UI", 13f, FontStyle.Bold);
 
             Label catalogTitle = new Label { Text = "Product catalog", AutoSize = true, Font = new Font("Segoe UI", 15f, FontStyle.Bold), Location = new Point(40, 232) };
             Label catalogNote = new Label { Text = "Search the current item names and prices.", AutoSize = true, Location = new Point(42, 266) };
             productSearch.Location = new Point(42, 296); productSearch.Size = new Size(390, 30); productSearch.MaxLength = 50;
-            productSearch.PlaceholderText = "Search products";
             Button refreshProducts = new Button { Text = "Refresh", Size = new Size(110, 34), Location = new Point(446, 293) };
             refreshProducts.Click += delegate { LoadProducts(); };
             products.Location = new Point(42, 340); products.Size = new Size(525, 300);
@@ -53,7 +56,7 @@ namespace PMS
             Label help = new Label { Text = "For profile or role changes, contact your administrator.", AutoSize = true, Location = new Point(28, 316) };
             passwordGroup.Controls.AddRange(new Control[] { changePassword, logout, help });
 
-            Controls.AddRange(new Control[] { title, subtitle, profile, department, joined, catalogTitle, catalogNote, productSearch, refreshProducts, products, passwordGroup });
+            Controls.AddRange(new Control[] { title, subtitle, profile, department, joined, productCount, orderRequestCount, catalogTitle, catalogNote, productSearch, refreshProducts, products, passwordGroup });
             productSearch.TextChanged += delegate { LoadProducts(); };
             Load += EmployeeDashboard_Load;
         }
@@ -88,11 +91,29 @@ namespace PMS
                         }
                     }
                 }
+                LoadWorkspaceSummary();
                 LoadProducts();
             }
             catch (Exception)
             {
                 MessageBox.Show("Could not load employee information. Check the database connection and contact your administrator.", "Workspace unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+
+        private void LoadWorkspaceSummary()
+        {
+            using (SqlConnection connection = new SqlConnection(Database.ConnectionString))
+            using (SqlCommand command = new SqlCommand("SELECT (SELECT COUNT(*) FROM dbo.mProduct), (SELECT COUNT(*) FROM dbo.RequestOrderTable)", connection))
+            {
+                connection.Open();
+                using (SqlDataReader reader = command.ExecuteReader())
+                {
+                    if (reader.Read())
+                    {
+                        productCount.Text = "Catalog items\r\n" + Convert.ToInt32(reader[0]).ToString("N0");
+                        orderRequestCount.Text = "Order requests\r\n" + Convert.ToInt32(reader[1]).ToString("N0");
+                    }
+                }
             }
         }
 

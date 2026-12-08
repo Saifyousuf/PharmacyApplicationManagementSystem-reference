@@ -337,6 +337,7 @@ namespace PMS
             this.pictureBox5.Location = new System.Drawing.Point(15, 1);
             this.pictureBox5.Name = "pictureBox5";
             this.pictureBox5.Size = new System.Drawing.Size(139, 50);
+            this.pictureBox5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.pictureBox5.TabIndex = 1;
             this.pictureBox5.TabStop = false;
             // 
@@ -353,9 +354,9 @@ namespace PMS
             this.panel2.Controls.Add(this.label10);
             this.panel2.Controls.Add(this.label9);
             this.panel2.Controls.Add(this.button3);
-            this.panel2.Location = new System.Drawing.Point(795, 310);
+            this.panel2.Location = new System.Drawing.Point(795, 277);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(348, 307);
+            this.panel2.Size = new System.Drawing.Size(418, 340);
             this.panel2.TabIndex = 4;
             // 
             // linkLabel2
@@ -476,11 +477,11 @@ namespace PMS
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 50F, System.Drawing.FontStyle.Bold);
             this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(128)))), ((int)(((byte)(0)))));
-            this.label7.Location = new System.Drawing.Point(706, 107);
+            this.label7.Location = new System.Drawing.Point(739, 108);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(561, 113);
+            this.label7.Size = new System.Drawing.Size(527, 113);
             this.label7.TabIndex = 2;
-            this.label7.Text = "SURGEON";
+            this.label7.Text = "SINDROM";
             // 
             // label8
             // 
@@ -489,17 +490,17 @@ namespace PMS
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 30F, System.Drawing.FontStyle.Bold);
             this.label8.Location = new System.Drawing.Point(743, 221);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(473, 69);
+            this.label8.Size = new System.Drawing.Size(0, 69);
             this.label8.TabIndex = 3;
-            this.label8.Text = "MEDICAL HALL";
+            this.label8.Visible = false;
             // 
             // pictureBox2
             // 
             this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
             this.pictureBox2.Location = new System.Drawing.Point(-19, 43);
             this.pictureBox2.Name = "pictureBox2";
-            this.pictureBox2.Size = new System.Drawing.Size(701, 649);
-            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.pictureBox2.Size = new System.Drawing.Size(756, 649);
+            this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.pictureBox2.TabIndex = 1;
             this.pictureBox2.TabStop = false;
             // 
@@ -514,6 +515,7 @@ namespace PMS
             // Home
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Inherit;
+            this.BackColor = System.Drawing.Color.Silver;
             this.ClientSize = new System.Drawing.Size(1278, 682);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.panel3);

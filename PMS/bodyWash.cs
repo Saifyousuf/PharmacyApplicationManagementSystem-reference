@@ -87,12 +87,7 @@ namespace PMS
 
         private void backBtn_Click(object sender, EventArgs e)
         {
-            if (Home.stack.Count > 0)
-            {
-                Form previousForm = Home.stack.Pop();
-                this.Hide();
-                previousForm.Show();
-            }
+            Home.ReturnToPrevious(this);
         }
 
         private void cartBtn_Click(object sender, EventArgs e)

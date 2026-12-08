@@ -96,15 +96,15 @@ namespace PMS
 
     internal static class ModernTheme
     {
-        public static readonly Color Canvas = Color.FromArgb(244, 247, 250);
+        public static readonly Color Canvas = Color.FromArgb(241, 243, 245);
         public static readonly Color Surface = Color.White;
         public static readonly Color Ink = Color.FromArgb(25, 42, 62);
         public static readonly Color Muted = Color.FromArgb(97, 115, 134);
-        public static readonly Color Primary = Color.FromArgb(13, 148, 136);
-        public static readonly Color PrimaryHover = Color.FromArgb(15, 118, 110);
-        public static readonly Color Header = Color.FromArgb(18, 43, 61);
+        public static readonly Color Primary = Color.FromArgb(8, 117, 168);
+        public static readonly Color PrimaryHover = Color.FromArgb(6, 91, 133);
+        public static readonly Color Header = Color.FromArgb(18, 37, 58);
         public static readonly Color HeaderText = Color.FromArgb(241, 248, 250);
-        public static readonly Color Border = Color.FromArgb(218, 227, 234);
+        public static readonly Color Border = Color.FromArgb(214, 220, 226);
         public static readonly Color Danger = Color.FromArgb(185, 55, 63);
 
         public static void Apply(Form form)
@@ -207,9 +207,9 @@ namespace PMS
                 grid.ColumnHeadersDefaultCellStyle.Font = new Font(fontFamily, 9.5f, FontStyle.Bold, GraphicsUnit.Point);
                 grid.DefaultCellStyle.BackColor = Surface;
                 grid.DefaultCellStyle.ForeColor = Ink;
-                grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(213, 241, 237);
+                grid.DefaultCellStyle.SelectionBackColor = Color.FromArgb(218, 238, 248);
                 grid.DefaultCellStyle.SelectionForeColor = Ink;
-                grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 250, 252);
+                grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(247, 249, 251);
                 grid.RowHeadersVisible = false;
             }
             else if (control is CheckBox || control is RadioButton || control is DateTimePicker)

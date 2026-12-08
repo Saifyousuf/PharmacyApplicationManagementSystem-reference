@@ -18,9 +18,32 @@ namespace PMS
     public partial class Home : ModernForm
     {
         public static Stack<Form> stack = new Stack<Form>();
+
+        public static void ReturnToPrevious(Form current)
+        {
+            if (current == null || current.IsDisposed)
+                return;
+
+            Form previous = null;
+            while (stack.Count > 0 && previous == null)
+            {
+                Form candidate = stack.Pop();
+                if (candidate != null && !candidate.IsDisposed)
+                    previous = candidate;
+            }
+
+            if (previous != null)
+            {
+                previous.Show();
+                previous.Activate();
+            }
+
+            current.Close();
+        }
         Functions con;
         private LinkLabel adminAccessLink;
         private Button adminSignInButton;
+        private System.Windows.Forms.Label productSearchLink;
         private bool adminSignInMode;
         private bool administratorExists;
         private bool administratorNeedsRecovery;
@@ -40,6 +63,17 @@ namespace PMS
             };
             adminSignInButton.Click += adminSignInButton_Click;
             panel2.Controls.Add(adminSignInButton);
+            productSearchLink = new System.Windows.Forms.Label
+            {
+                Name = "productSearchLink",
+                Text = "Search",
+                AutoSize = true,
+                Cursor = Cursors.Hand,
+                Font = new Font("Segoe UI", 13f, FontStyle.Bold, GraphicsUnit.Point),
+                ForeColor = ModernTheme.Header
+            };
+            productSearchLink.Click += productSearchLink_Click;
+            panel3.Controls.Add(productSearchLink);
             adminAccessLink = new LinkLabel { AutoSize = true, Text = "Set up or recover administrator access", Location = new Point(panel2.Left + 4, panel2.Bottom + 8), Visible = false };
             adminAccessLink.LinkClicked += adminAccessLink_LinkClicked;
             Controls.Add(adminAccessLink);
@@ -62,7 +96,7 @@ namespace PMS
             int cartY = Math.Max(0, (panel3.ClientSize.Height - cartBtn.Height) / 2);
             cartBtn.Location = new Point(panel3.ClientSize.Width - cartBtn.Width - edge, cartY);
 
-            System.Windows.Forms.Label[] links = { label18, label17, label16, label15, label13 };
+            System.Windows.Forms.Label[] links = { productSearchLink, label18, label17, label16, label15, label13 };
             int linksWidth = links.Sum(link => link.Width);
             int available = cartBtn.Left - edge - (label1.Right + edge);
             if (available <= 0)
@@ -76,10 +110,16 @@ namespace PMS
             }
 
             int brandCenter = panel2.Left + (panel2.Width / 2);
+            label7.AutoSize = true;
+            label8.AutoSize = true;
+            label7.Font = new Font("Segoe UI", 25f, FontStyle.Bold, GraphicsUnit.Point);
+            label8.Font = new Font("Segoe UI", 16f, FontStyle.Bold, GraphicsUnit.Point);
+            label7.ForeColor = ModernTheme.Header;
+            label8.ForeColor = ModernTheme.Primary;
             label7.Left = brandCenter - (label7.Width / 2);
-            label7.Top = Math.Max(panel3.Bottom + 12, panel2.Top - label7.Height - 40);
+            label7.Top = Math.Max(panel3.Bottom + 16, panel2.Top - 112);
             label8.Left = brandCenter - (label8.Width / 2);
-            label8.Top = Math.Max(label7.Bottom + 8, panel2.Top - label8.Height - 8);
+            label8.Top = label7.Bottom + 2;
         }
 
         private void Home_Load(object sender, EventArgs e)
@@ -140,6 +180,8 @@ namespace PMS
                 adminAccessLink.Text = "Forgot admin password? Reset access";
                 adminAccessLink.Location = new Point(panel2.Left + 4, panel2.Bottom + 8);
                 adminAccessLink.Visible = true;
+                adminAccessLink.LinkColor = ModernTheme.Primary;
+                adminAccessLink.Font = new Font("Segoe UI", 9.5f, FontStyle.Bold, GraphicsUnit.Point);
             }
             else
             {
@@ -183,6 +225,15 @@ namespace PMS
             Home frm = new Home();
             this.Hide();
             frm.ShowDialog();
+        }
+
+        private void productSearchLink_Click(object sender, EventArgs e)
+        {
+            ProductSearch search = new ProductSearch();
+            Home.stack.Push(this);
+            Hide();
+            search.ShowDialog();
+            Show();
         }
 
 

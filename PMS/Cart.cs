@@ -17,7 +17,7 @@ namespace PMS
     {
         //FUnctions from Functions class where I define the database
         Functions con;
-        int selectedPID = 0;
+        private string selectedProductId;
         public Cart()
         {
             InitializeComponent();
@@ -67,7 +67,7 @@ namespace PMS
         }
         private void showData()
         {
-            string Query = "SELECT * FROM ProductTable WHERE username = @username";
+            string Query = "SELECT pID, pName AS [Product], CAST(price AS decimal(12,2)) AS [Unit price (BDT)] FROM dbo.ProductTable WHERE username = @username AND pStatus = N'Cart' ORDER BY pName";
             var parameters = new Dictionary<string, object>
             {
                 {"@username", currentUsername }
@@ -76,21 +76,11 @@ namespace PMS
         }
         private void cartList_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && e.ColumnIndex == 0) // Assuming the delete button is in the first column
+            if (e.RowIndex >= 0 && e.RowIndex < cartList.Rows.Count)
             {
-                // Get the selected product ID
                 var selectedRow = cartList.Rows[e.RowIndex];
-                string productID = selectedRow.Cells["pID"].Value.ToString(); // Assuming column name is "pID"
-
-                // Store and format the product ID
-                if (IsValidProductID(productID))
-                {
-                    selectedPID = int.Parse(productID.Replace("p-", ""));
-                }
-                else
-                {
-                    MessageBox.Show("Invalid product ID format.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                }
+                if (!selectedRow.IsNewRow && selectedRow.Cells["pID"].Value != null)
+                    selectedProductId = Convert.ToString(selectedRow.Cells["pID"].Value);
             }
         }
 
@@ -118,49 +108,33 @@ namespace PMS
         {
             try
             {
-                if (selectedPID == 0)
+                if (String.IsNullOrWhiteSpace(selectedProductId))
                 {
                     MessageBox.Show("No item selected for deletion.", "Failure", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
-                string productID = FormatProductID(selectedPID); // Format ID as 'p-XXX
-                string Query = "DELETE FROM ProductTable WHERE pID = @pID";
+                string Query = "DELETE FROM dbo.ProductTable WHERE pID = @pID AND username = @username AND pStatus = N'Cart'";
                 var parameters = new Dictionary<string, object>
                 {
-                    { "@pID", productID }
+                    { "@pID", selectedProductId },
+                    { "@username", currentUsername }
                 };
 
                 con.setData(Query, parameters);
                 showData();
                 //Debugging
                 MessageBox.Show("Item deleted successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                selectedPID = 0; // Reset
+                selectedProductId = null;
             }
             catch (Exception ex)
             {
                 MessageBox.Show($"Error: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        private string FormatProductID(int id)
-        {
-            return $"p-{id:D3}"; // Format integer as 'p-XXX' with leading zeros if necessary
-        }
-
-        private bool IsValidProductID(string pID)
-        {
-            string pattern = @"^p-\d{3}$"; // Pattern for 'p-XXX' where XXX is exactly three digits
-            Regex regex = new Regex(pattern);
-            return regex.IsMatch(pID);
-        }
         private void label26_Click(object sender, EventArgs e)
         {
-            if (Home.stack.Count > 0)
-            {
-                Form previousForm = Home.stack.Pop();
-                this.Hide();
-                previousForm.Show();
-            }
+            Home.ReturnToPrevious(this);
         }
 
         private void orderBtn_Click(object sender, EventArgs e)
